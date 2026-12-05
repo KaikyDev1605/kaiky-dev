@@ -209,12 +209,17 @@
     }
     .servicos { position: relative; z-index: 2; min-height: calc(100svh - var(--nav-h)); padding: clamp(10rem, 30vw, 22rem) var(--pad-x) clamp(3rem, 8vw, 6rem); background: var(--bg); scroll-margin-top: var(--nav-h); }
     .servicos__title { margin: 0; font-size: clamp(2.5rem, 8vw, 6rem); font-weight: 900; font-stretch: 125%; line-height: 0.9; letter-spacing: -0.03em; }
-    .servicos__text { max-width: 40ch; margin: 1rem 0 clamp(2rem, 5vw, 3.5rem); color: var(--steel); }
-    .servicos__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 18rem)); justify-content: start; gap: 1rem; margin: 0; padding: 0; list-style: none; }
-    .card { display: flex; flex-direction: column; gap: 0.75rem; min-height: 18rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 0.375rem; background: linear-gradient(to top, rgba(1, 31, 75, 0.55), transparent); }
+    .servicos__text { max-width: 54ch; margin: 1rem 0 clamp(2rem, 5vw, 3.5rem); color: var(--steel); }
+    .servicos__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+    .card { display: flex; flex-direction: column; gap: 0.875rem; min-height: auto; padding: 1.75rem; border: 1px solid var(--line); border-radius: 1.5rem; background: linear-gradient(to top, rgba(1, 31, 75, 0.55), transparent); }
+    .card__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.25rem; }
+    .card__icon { display: grid; place-items: center; width: 2.375rem; height: 2.375rem; border-radius: 0.625rem; background: rgba(0, 91, 150, 0.22); border: 1px solid rgba(100, 151, 177, 0.35); color: var(--ice); }
+    .card__icon svg { width: 1.25rem; height: 1.25rem; display: block; }
+    .card__num { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; color: var(--steel); opacity: 0.75; }
     .card h3 { margin: 0; font-size: 1.35rem; font-weight: 800; font-stretch: 110%; line-height: 1.1; }
-    .card p { margin: 0; max-width: 34ch; font-size: 0.95rem; color: var(--steel); }
+    .card p { margin: 0; max-width: 38ch; font-size: 0.95rem; color: var(--steel); }
     .servicos__cta { margin: 2rem 0 0; }
+    .servicos__cta .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 0.8rem 1.5rem; font-size: 0.875rem; }
     .projetos { min-height: calc(100svh - var(--nav-h)); padding: clamp(6rem, 16vw, 12rem) var(--pad-x) clamp(3rem, 8vw, 6rem); scroll-margin-top: var(--nav-h); }
     .projetos__list { border-bottom: 1px solid var(--line); }
     .proj { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; padding-block: clamp(2rem, 5vw, 3.5rem); border-top: 1px solid var(--line); }
@@ -237,7 +242,7 @@
     .shot__body.shot__body--img img { position: absolute; top: 0; left: 0; width: 102%; height: 100%; object-fit: cover; object-position: left top; display: block; }
     .shot__phone .shot__body--img img { width: 104.5%; }
     .projetos__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin: 2rem 0 0; color: var(--steel); }
-    @media (max-width: 52rem) { .proj { grid-template-columns: 1fr; } }
+    @media (max-width: 52rem) { .proj { grid-template-columns: 1fr; } .servicos__grid { grid-template-columns: 1fr; } }
     .contato { min-height: calc(100svh - var(--nav-h)); padding: clamp(6rem, 16vw, 12rem) var(--pad-x) clamp(3rem, 8vw, 6rem); scroll-margin-top: var(--nav-h); }
     .contato__list { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
     .contato__item { display: flex; align-items: center; gap: clamp(1rem, 3vw, 1.75rem); padding: 1.5rem 0; border-top: 1px solid var(--line); transition: padding-left 0.25s, background-color 0.25s; }
@@ -806,9 +811,30 @@
       <h2 class="servicos__title reveal">Serviços</h2>
       <p class="servicos__text reveal" style="--d:0.1s">Sites e sistemas para o dia a dia de quem vende e atende.</p>
       <ul class="servicos__grid">
-        <li class="card reveal" style="--d:0.2s"><h3>Site para o seu negócio</h3><p>Página rápida, que abre bem no celular e leva o cliente direto ao seu WhatsApp.</p></li>
-        <li class="card reveal" style="--d:0.35s"><h3>Catálogo e ofertas online</h3><p>Produtos e promoções organizados num só lugar, fáceis de achar e de atualizar.</p></li>
-        <li class="card reveal" style="--d:0.5s"><h3>Sistema sob medida</h3><p>Controle de pedidos, estoque ou clientes, feito para o jeito que você trabalha.</p></li>
+        <li class="card reveal" style="--d:0.2s">
+          <div class="card__head">
+            <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="card__num">01</span>
+          </div>
+          <h3>Site para o seu negócio</h3>
+          <p>Página rápida, que abre bem no celular e leva o cliente direto ao seu WhatsApp.</p>
+        </li>
+        <li class="card reveal" style="--d:0.35s">
+          <div class="card__head">
+            <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 7h12l1 12H5L6 7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 7V6a3 3 0 0 1 6 0v1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="card__num">02</span>
+          </div>
+          <h3>Catálogo e ofertas online</h3>
+          <p>Produtos e promoções organizados num só lugar, fáceis de achar e de atualizar.</p>
+        </li>
+        <li class="card reveal" style="--d:0.5s">
+          <div class="card__head">
+            <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="card__num">03</span>
+          </div>
+          <h3>Sistema sob medida</h3>
+          <p>Controle de pedidos, estoque ou clientes, feito para o jeito que você trabalha.</p>
+        </li>
       </ul>
       <p class="servicos__cta reveal" style="--d:0.6s"><a class="btn btn--solid" href="#contato" data-wpp-open>Pedir orçamento</a></p>
     </section>
